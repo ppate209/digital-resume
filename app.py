@@ -1,7 +1,6 @@
 import json
 from PIL import Image
 import requests
-import docx
 import streamlit as st
 from streamlit.elements.lib.layout_utils import Height
 from streamlit_lottie import st_lottie
