@@ -11,6 +11,7 @@ input[type=message], input[type=email], input[type=text], textarea {
   resize: vertical /* Allow the user to vertically resize the textarea (not horizontally) */
 }
 
+
 /* Styling the submit button with a specific background color etc */
 button[type=submit] {
   background-color: #044caa;
@@ -27,6 +28,6 @@ button[type=submit]:hover {
 }
 
 /* Hide Streamlit Branding */
-/*#MainMenu {visibility: hidden;}
+#MainMenu {visibility: hidden;}
 footer {visibility: hidden;}
 header {visibility: hidden;}
