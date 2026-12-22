@@ -1,0 +1,4 @@
+Pillow==13.0.0
+Requests==2.34.2
+streamlit==1.68.0
+streamlit_lottie==0.0.5

@@ -1,0 +1,112 @@
+import json
+from PIL import Image
+import requests
+import streamlit as st
+from streamlit_lottie import st_lottie
+
+# Emojis was used here: https://www.webfx.com/tools/emoji-cheat-sheet/
+st.set_page_config(page_title="My Webpage", page_icon=":tada:", layout="wide")
+
+def load_lottiefile(filepath: str):
+    with open(filepath, "r") as f:
+        return json.load(f)
+
+# def load_lottieurl(url):
+    # r = requests.get(url)
+    # if r.status_code != 200:
+       # return None
+   # return r.json() 
+
+# Using local CSS file to style the webpage
+def local_css(file_name):
+    with open("style/style.css") as f:
+        st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
+
+local_css("style/style.css")
+
+#---LOAD ASSETS---
+lottie_coding = load_lottiefile("lottiefiles/database.json")
+img_cisa = Image.open("images/cisa.png")
+
+# lottie_coding = load_lottieurl("https://app.lottiefiles.com/share/0bf5014b-903b-4bc2-b137-930cb065eace")
+
+
+# ---HEADER SECTION---
+with st.container():
+    st.subheader("Hi, I am Parth Patel :wave:")
+    st.title("An IT Auditor From Chicago :cityscape:")
+    st.write("I am passionate about ITGCs, ITACs, and Cybersecurity through usage of techonolgy to further enhance the effectiveness and efficiency of IT Auditing.")
+    #st.write("[Learn More] (https://www.linkedin.com/in/parth-patel-cisa-35342b124/)")
+
+#---WHAT I DO---
+with st.container():
+    st.write("---")
+    left_column, right_column = st.columns(2)
+    with left_column:
+        st.header("What I Do")
+        st.write("##")
+        st.write(
+            """
+            With just about 3 years of experience in IT Auditing, I have background in:
+            - ITGCs (Information Technology General Controls) and ITACs (Information Technology Application Controls)
+            - Cybersecurity and Risk Assessment
+            - IT Audit Planning and Execution
+            - SOX Compliance
+            - IT Audit Reporting and Communication
+            - Governance, Risk, and Compliance (GRC) Tools
+            - Systems, Applications, and Products in Data Processing (SAP) and other ERP systems
+
+            Full list of work experience and skills are shown within my LinkedIn profile.
+            """
+        )
+        st.write("[LinkedIn] (https://www.linkedin.com/in/parth-patel-cisa-35342b124/)")
+    with right_column:
+        st_lottie(lottie_coding, 
+                  height=300, 
+                  key="database",
+                  speed=1,
+                  reverse=False,
+                  loop=True,
+                  quality="high",
+                  width="100%",
+                  )
+
+    with st.container():
+        st.write("---")
+        st.header("Awards & Certifications")
+        st.write("##")
+        image_column, text_column = st.columns((1, 2))
+        with image_column:
+            st.image(img_cisa)
+        with text_column:
+            st.subheader("Certified Information Systems Auditor (CISA)")
+            st.write(
+                """
+                The CISA certification is globally recognized and demonstrates expertise in information systems auditing, control, and security. 
+                It validates the ability to assess vulnerabilities, report on compliance, and institute controls within an enterprise.
+                """
+                #source: https://www.isaca.org/credentialing/cisa
+            )
+
+#---CONTACT---
+with st.container():
+    st.write("---")
+    st.header("Reach Out To Me!")
+    st.write("##")
+
+# Reference: https://formsubmit.co/ 
+    contact_form = """
+   <form action="https://formsubmit.co/94b7fe389639aa0f7e526720a538cb15" method="POST">
+     <input type="hidden" name="_captcha" value="false">
+             <input type="text" name="name" placeholder="Your Name" required>
+             <input type="email" name="email" placeholder="Your Email" required>
+             <textarea name="message" placeholder="Your Message" required></textarea>
+             <button type="submit">Send Message</button>
+    </form>
+    """
+
+    left_column, right_column = st.columns(2)
+    with left_column:
+        st.markdown(contact_form, unsafe_allow_html=True)
+    with right_column:
+        st.empty()
