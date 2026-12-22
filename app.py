@@ -83,7 +83,7 @@ with st.container():
                         file_name="Parth_Patel_Resume.pdf",
                         mime="application/pdf"
                     )
-        st.pdf("Parth_Patel_Resume.pdf", height=400)
+        #st.pdf("Parth_Patel_Resume.pdf", height=400)
 
 #---Aligning Download Resume Button to the left---
     st.markdown(
